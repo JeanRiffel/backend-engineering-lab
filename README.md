@@ -1,5 +1,7 @@
 # Backend Engineering Lab
 
+![Backend Engineering Lab](docs/images/thumbnail.png)
+
 A reusable, Docker-based local development infrastructure: relational and
 non-relational databases, a message broker, a reverse proxy, and a full
 observability stack (metrics, logs and traces) — wired together and ready to
@@ -11,7 +13,7 @@ the infrastructure pieces that show up in real production systems.
 
 ## Stack
 
-| Category      | Technology                         |
+| Category       | Technology                          |
 |----------------|-------------------------------------|
 | Relational DB  | PostgreSQL 17                       |
 | Document DB    | MongoDB 8                           |
