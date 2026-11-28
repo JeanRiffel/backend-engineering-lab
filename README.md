@@ -123,7 +123,10 @@ into this environment:
 Point your app's OpenTelemetry exporter at Tempo (`tempo:4317` from inside the
 network) and its `docker` log driver already flows into Loki via Alloy — no
 extra config needed for logs. To scrape your app's own `/metrics` endpoint,
-add a job to `compose/prometheus/prometheus.yml`. For events, your service can
+add a job to `compose/prometheus/prometheus.yml` (there's a commented example
+for an app running on the host). Dashboard JSON files dropped into
+`compose/grafana/provisioning/dashboards/` are loaded by Grafana automatically —
+see `compose/grafana/examples/` for a sample one. For events, your service can
 produce/consume against Kafka at `kafka:29092` from inside the network (Kafka UI
 at `localhost:8080` for browsing topics). For search/analytics, index against
 Elasticsearch at `elasticsearch:9200` from inside the network (no auth — lab
@@ -139,7 +142,8 @@ RedisInsight at `localhost:5540` (connect to host `redis`, port `6379`).
 │   ├── .env.example                  # copy to .env, never commit the real one
 │   ├── nginx/nginx.conf              # reverse proxy config (opt-in, see above)
 │   ├── prometheus/prometheus.yml     # scrape targets
-│   ├── grafana/provisioning/         # auto-provisioned datasources (Prometheus, Loki, Tempo)
+│   ├── grafana/provisioning/         # auto-provisioned datasources and dashboards
+│   ├── grafana/examples/             # sample dashboard (not loaded by default)
 │   ├── tempo/tempo.yaml              # Tempo config (OTLP receiver, local storage)
 │   └── alloy-config.alloy            # Alloy pipeline: docker logs → Loki
 ├── LICENSE
